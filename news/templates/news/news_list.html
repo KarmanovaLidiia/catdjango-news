@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Новости</title>
+  <style>
+    body{font-family:Arial, sans-serif; background:#f8f9fa; margin:0; padding:20px;}
+    .post{background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:16px; margin-bottom:16px;}
+    .meta{color:#6b7280; font-size:14px; margin-top:4px;}
+    h1{margin-top:0}
+    h2{margin:0}
+  </style>
+</head>
+<body>
+  <h1>Новости</h1>
+
+  {% if posts %}
+    {% for p in posts %}
+      <article class="post">
+        <h2>{{ p.title }}</h2>
+        <div class="meta">
+          Автор: <strong>{{ p.author_name }}</strong> •
+          Дата: {{ p.pub_date|date:"d.m.Y H:i" }}
+        </div>
+
+        {% if p.short_description %}
+          <p><em>{{ p.short_description }}</em></p>
+        {% endif %}
+
+        <div>
+          {{ p.text }}
+        </div>
+      </article>
+    {% endfor %}
+  {% else %}
+    <p>Пока нет новостей.</p>
+  {% endif %}
+</body>
+</html>
